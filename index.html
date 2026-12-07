@@ -275,14 +275,12 @@ footer ul{list-style:none;padding:0}footer li{margin:.3rem 0}footer a{text-decor
 'use strict';
 /* ====== PENGATURAN: ubah di sini ====== */
 var CONFIG={
-  wa:'62XXXXXXXXXX',               /* nomor WhatsApp format 62..., tanpa + atau 0 */
+  wa:'6285331512222',               /* nomor WhatsApp format 62..., tanpa + atau 0 */
   mapQuery:'SDN Blaru 1 Badas Kediri' /* ganti dengan alamat/nama tempat atau koordinat agar pin akurat */
 };
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 function ph(i,icon,label){return '<div class="ph" style="--h:'+((210+i*38)%360)+'"><b>'+icon+'</b><small>'+(label||'Foto contoh')+'</small></div>'}
 function fill(id,arr,fn){var el=$('#'+id);if(el)el.innerHTML=arr.map(fn).join('')}
-/* slider */
-
 /* SLIDER FOTO KEGIATAN SDN BLARU 1 */
 var photos=[
   'kegiatan-1.jpg',
@@ -295,7 +293,7 @@ sl.innerHTML=photos.map(function(src,i){
     '<img src="'+src+'" alt="Kegiatan siswa dan guru SDN BLARU 1">'+
     '</div>';
 }).join('');
-
+  
 dt.innerHTML=photos.map(function(_,i){
   return '<i data-i="'+i+'"></i>';
 }).join('');
