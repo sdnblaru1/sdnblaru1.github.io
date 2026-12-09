@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ElementarySchool","name":"SDN BLARU 1","slogan":"Berkarakter, Berprestasi, dan Berbudaya","address":{"@type":"PostalAddress","addressLocality":"Badas, Kediri","addressRegion":"Jawa Timur","addressCountry":"ID"}}</script>
+<script>document.documentElement.className='js'</script>
 <style>
 :root{--n:#0b2a5b;--n2:#071c40;--g:#f2b705;--g2:#ffd95a;--bg:#f4f7fc;--t:#1b2a44;--m:#5b6b86;--r:18px;--f:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--h:'Fraunces',Georgia,serif;color-scheme:light}
 *{box-sizing:border-box;margin:0}
@@ -24,7 +25,11 @@ img,iframe{max-width:100%}
 a{color:inherit}
 .w{width:min(1160px,100% - 2.5rem);margin-inline:auto}
 section{padding:5rem 0}
-section:nth-of-type(even){background:var(--bg)}
+main>section:not(#beranda){background:var(--bg)}
+.js main>section{display:none}
+.js main>section.pg{display:block;animation:pgin .4s ease}
+.js main>section:not(#beranda){min-height:65vh}
+@keyframes pgin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 h1,h2,h3{font-family:var(--h);line-height:1.2;color:var(--n)}
 h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.6rem}
 h2::after{content:"";display:block;width:56px;height:5px;border-radius:5px;background:var(--g);margin-top:.7rem}
@@ -116,7 +121,7 @@ footer ul{list-style:none;padding:0}footer li{margin:.3rem 0}footer a{text-decor
 #up.s{opacity:1;pointer-events:auto}
 #ts{position:fixed;left:50%;bottom:6rem;transform:translateX(-50%);background:var(--n2);color:#fff;padding:.8rem 1.2rem;border-radius:12px;z-index:99;display:none;max-width:90%;text-align:center;font-size:.9rem}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.v{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -337,13 +342,20 @@ var up=$('#up');
 up.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
 addEventListener('scroll',function(){up.classList.toggle('s',scrollY>600)},{passive:true});
 $('#yr').textContent=new Date().getFullYear();
-/* animasi scroll + menu aktif */
-if('IntersectionObserver' in window){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}})},{threshold:.08});
-  $$('.rv').forEach(function(e){io.observe(e)});
-  var links=$$('nav a'),so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
-  $$('main section').forEach(function(s){so.observe(s)});
-}else{$$('.rv').forEach(function(e){e.classList.add('v')})}
+/* pindah halaman: tiap menu menampilkan halamannya sendiri */
+var pages=$$('main>section'),links=$$('nav a'),ttl0=document.title;
+function show(){
+  var id=decodeURIComponent(location.hash.slice(1)),cur=pages[0];
+  pages.forEach(function(s){if(s.id===id)cur=s});
+  pages.forEach(function(s){s.classList.toggle('pg',s===cur)});
+  var act=null;
+  links.forEach(function(a){var on=a.getAttribute('href')==='#'+cur.id;a.classList.toggle('on',on);if(on)act=a});
+  $$('.rv',cur).forEach(function(e){e.classList.add('v')});
+  document.title=(act&&cur.id!=='beranda')?act.textContent+' – SDN BLARU 1':ttl0;
+  scrollTo({top:0,behavior:'instant'});
+}
+addEventListener('hashchange',show);
+show();
 })();
 </script>
 </body>
