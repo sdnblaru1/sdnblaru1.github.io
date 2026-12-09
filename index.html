@@ -87,7 +87,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:.7rem 1.2rem;background:#fff;
 dt{font-weight:700;color:var(--n)}dd{color:var(--m)}
 .ph-t{color:#a36b00;background:#fff6d6;padding:0 .35rem;border-radius:5px}
 ul.mi{padding-left:1.2rem;color:var(--m)}ul.mi li{margin:.35rem 0}
-.tc .im{height:230px;border-radius:0}
+.tc .im{height:230px;border-radius:0}.im img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .tc{text-align:center}
 .gal{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 .gal button{border:0;padding:0;height:180px;border-radius:14px;overflow:hidden;cursor:zoom-in;transition:transform .25s}
@@ -291,7 +291,22 @@ go(0);auto();
 $('#nx').onclick=function(){go(cur+1);auto()};$('#pv').onclick=function(){go(cur-1);auto()};
 dt.onclick=function(e){if(e.target.dataset.i){go(+e.target.dataset.i);auto()}};
 /* kartu contoh */
-fill('gG',['Kepala Sekolah','Guru Kelas 1','Guru Kelas 2','Guru Kelas 3','Guru Kelas 4','Guru Kelas 5','Guru Kelas 6','Tenaga Kependidikan'],function(r,i){return '<div class="c tc"><div class="im">'+ph(i,'👤','Foto contoh')+'</div><div class="bd"><h3><span class="ph-t">[Nama]</span></h3><p>'+r+'</p></div></div>'});
+var guru=[
+  {nama:TRIO GURITNO,S.Pd,  jabatan:Kepala Sekolah,      foto:-},
+  {nama:NUR AFIFATUL AZIZAH,S.Pd,    jabatan:Guru Kelas 1,        foto:guru-kelas1.jpg},
+  {nama:RATNA DEWI PURWANINGSIH,S.Pd,    jabatan:Guru Kelas 2,        foto:guru-kelas2.jpg},
+  {nama:DANNY PRANOTO PUTRA,S.Pd,    jabatan:Guru Kelas 3,        foto:guru-kelas3.jpg},
+  {nama:ANIK NURAIDA,S.Pd,SD,    jabatan:Guru Kelas 4,        foto:guru-kelas4.jpg},
+  {nama:ANA MIFTAHUR ROHMAH,S.Pd,    jabatan:Guru Kelas 5,        foto:guru-kelas5.jpg},
+  {nama:ISKA WIJAYANTI,S.Pd,    jabatan:Guru Kelas 6,        foto:guru-kelas6.jpg},
+  {nama:USWATUN KHASANAH,S.PdI,    jabatan:Guru PAI,        foto:guru-PAI.jpg'},
+  {nama:EDO MAULANA,S.Pd,    jabatan:Guru PJOK,        foto:-},
+  {nama:ABDUL MU'IN,   jabatan:Tenaga Kependidikan, foto:-}
+];
+fill('gG',guru,function(g,i){
+  var im=g.foto?'<img src="'+g.foto+'" alt="'+g.nama+'" loading="lazy">':ph(i,'👤','Foto contoh');
+  return '<div class="c tc"><div class="im">'+im+'</div><div class="bd"><h3>'+g.nama+'</h3><p>'+g.jabatan+'</p></div></div>';
+});
 fill('gB',[1,2,3],function(n,i){return '<article class="c"><div class="im">'+ph(i,'📰')+'</div><div class="bd"><span class="tg">Contoh</span><h3>Judul berita '+n+'</h3><small>[Tanggal]</small><p>Ringkasan berita akan tampil di sini. Ganti dengan berita asli sekolah.</p></div></article>'});
 fill('gK',[['Kegiatan Belajar','📖'],['Pembiasaan Pagi','🌅'],['Olahraga','⚽'],['Seni dan Budaya','🎭']],function(r,i){return '<div class="c"><div class="im">'+ph(i,r[1])+'</div><div class="bd"><span class="tg">Contoh</span><h3>'+r[0]+'</h3><p>Deskripsi kegiatan diisi sesuai kegiatan nyata di sekolah.</p></div></div>'});
 fill('gP',[1,2,3],function(n,i){return '<div class="c"><div class="bd"><b style="font-size:2rem">🏅</b><h3><span class="ph-t">[Nama prestasi '+n+']</span></h3><p><span class="ph-t">[Nama siswa, tingkat lomba, tahun]</span></p></div></div>'});
