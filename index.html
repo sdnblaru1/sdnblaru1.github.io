@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SDN BLARU 1 – Kec. Badas, Kab. Kediri | Mewujudkan Generasi Beriman, Berkarakter, Berprestasi, dan Peduli Lingkungan.</title>
-<meta name="description" content="Website resmi SDN BLARU 1, Kecamatan Badas, Kabupaten Kediri, Jawa Timur. Beriman, Berkarakter, Berprestasi, dan Peduli Lingkungan.. Profil sekolah, berita, galeri, prestasi, akademik, dan PPDB.">
+<meta name="description" content="Website resmi SDN BLARU 1, Kecamatan Badas, Kabupaten Kediri, Jawa Timur. Beriman, Berkarakter, Berprestasi, dan Peduli Lingkungan.. Profil sekolah, galeri, prestasi, akademik, dan PPDB.">
 <meta name="theme-color" content="#0b2a5b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SDN BLARU 1 – Beriman, Berkarakter, Berprestasi, dan Peduli Lingkungan.">
@@ -131,7 +131,7 @@ footer ul{list-style:none;padding:0}footer li{margin:.3rem 0}footer a{text-decor
 <a class="logo" href="#beranda"><img src="logo.png" alt="Logo SDN BLARU 1">SDN BLARU 1</a>
 <button id="mb" aria-label="Buka menu" aria-expanded="false">☰</button>
 <nav id="nv" aria-label="Menu utama"><ul>
-<li><a href="#beranda">Beranda</a></li><li><a href="#profil">Profil Sekolah</a></li><li><a href="#visi">Visi dan Misi</a></li><li><a href="#guru">Guru dan Tendik</a></li><li><a href="#berita">Berita Sekolah</a></li><li><a href="#kegiatan">Kegiatan</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#prestasi">Prestasi</a></li><li><a href="#akademik">Akademik</a></li><li><a href="#ppdb">PPDB</a></li><li><a href="#kontak">Kontak</a></li>
+<li><a href="#beranda">Beranda</a></li><li><a href="#profil">Profil Sekolah</a></li><li><a href="#visi">Visi dan Misi</a></li><li><a href="#guru">Guru dan Tendik</a></li><li><a href="#kegiatan">Kegiatan</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#prestasi">Prestasi</a></li><li><a href="#akademik">Akademik</a></li><li><a href="#ppdb">PPDB</a></li><li><a href="#kontak">Kontak</a></li>
 </ul></nav>
 </div>
 </header>
@@ -188,12 +188,6 @@ footer ul{list-style:none;padding:0}footer li{margin:.3rem 0}footer a{text-decor
 <h2>Guru dan Tenaga Kependidikan</h2>
 <p class="lead">Data pendidik akan diisi sesuai data resmi sekolah. Kartu di bawah hanya contoh tampilan.</p>
 <div class="gr" id="gG"></div>
-</div></section>
-
-<section id="berita"><div class="w rv">
-<h2>Berita Sekolah</h2>
-<p class="lead">Kabar terbaru dari SDN BLARU 1. Kartu berikut adalah contoh tampilan.</p>
-<div class="gr" id="gB"></div>
 </div></section>
 
 <section id="kegiatan"><div class="w rv">
@@ -266,7 +260,7 @@ footer ul{list-style:none;padding:0}footer li{margin:.3rem 0}footer a{text-decor
 <footer><div class="w">
 <div class="gr">
 <div><h3>SDN BLARU 1</h3><p>Beriman, Berkarakter, Berprestasi, dan Peduli Lingkungan..<br>Kec. Badas, Kab. Kediri, Jawa Timur.</p></div>
-<div><h3>Menu</h3><ul><li><a href="#profil">Profil Sekolah</a></li><li><a href="#berita">Berita Sekolah</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#ppdb">PPDB</a></li></ul></div>
+<div><h3>Menu</h3><ul><li><a href="#profil">Profil Sekolah</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#ppdb">PPDB</a></li></ul></div>
 <div><h3>Hubungi</h3><ul><li><span class="ph-t" style="color:#ffd95a;background:none">[alamat, nomor, email]</span></li><li><a href="#kontak">Lihat peta lokasi</a></li></ul></div>
 </div>
 <p class="cp">© <span id="yr">2026</span> SDN BLARU 1, Kec. Badas, Kab. Kediri, Jawa Timur.</p>
@@ -314,7 +308,6 @@ fill('gG',guru,function(g,i){
   var im=g.foto?'<img src="'+g.foto+'" alt="'+g.nama+'" loading="lazy">':ph(i,'👤','Foto belum ada');
   return '<div class="c tc"><div class="im">'+im+'</div><div class="bd"><h3>'+g.nama+'</h3><p>'+g.jabatan+'</p></div></div>';
 });
-fill('gB',[1,2,3],function(n,i){return '<article class="c"><div class="im">'+ph(i,'📰')+'</div><div class="bd"><span class="tg">Contoh</span><h3>Judul berita '+n+'</h3><small>[Tanggal]</small><p>Ringkasan berita akan tampil di sini. Ganti dengan berita asli sekolah.</p></div></article>'});
 fill('gK',[['Kegiatan Belajar','📖'],['Pembiasaan Pagi','🌅'],['Olahraga','⚽'],['Seni dan Budaya','🎭']],function(r,i){return '<div class="c"><div class="im">'+ph(i,r[1])+'</div><div class="bd"><span class="tg">Contoh</span><h3>'+r[0]+'</h3><p>Deskripsi kegiatan diisi sesuai kegiatan nyata di sekolah.</p></div></div>'});
 fill('gP',[1,2,3],function(n,i){return '<div class="c"><div class="bd"><b style="font-size:2rem">🏅</b><h3><span class="ph-t">[Nama prestasi '+n+']</span></h3><p><span class="ph-t">[Nama siswa, tingkat lomba, tahun]</span></p></div></div>'});
 var gi=['🏫','📚','🎨','⚽','🎶','🌳'];
