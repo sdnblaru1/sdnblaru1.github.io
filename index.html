@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SDN BLARU 1 – Kec. Badas, Kab. Kediri | Mewujudkan Generasi Beriman, Berkarakter, Berprestasi, dan Peduli Lingkungan.</title>
-<meta name="description" content="Website resmi SDN BLARU 1, Kecamatan Badas, Kabupaten Kediri, Jawa Timur. Beriman, Berkarakter, Berprestasi, dan Peduli Lingkungan.. Profil sekolah, kegiatan, akademik, dan PPDB.">
+<meta name="description" content="Website resmi SDN BLARU 1, Kecamatan Badas, Kabupaten Kediri, Jawa Timur. Beriman, Berkarakter, Berprestasi, dan Peduli Lingkungan.. Profil sekolah, kegiatan, prestasi, akademik, dan PPDB.">
 <meta name="theme-color" content="#0b2a5b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SDN BLARU 1 – Beriman, Berkarakter, Berprestasi, dan Peduli Lingkungan.">
@@ -102,7 +102,9 @@ ul.mi{padding-left:1.2rem;color:var(--m)}ul.mi li{margin:.35rem 0}
 .lb.o{display:grid}.lb .ph{width:min(760px,100%);height:min(70vh,520px);border-radius:var(--r)}
 .lb img{max-width:100%;max-height:78vh;border-radius:var(--r);display:block;margin:0 auto}
 .lb figcaption{color:#fff;text-align:center;margin-top:.8rem;font-weight:600}
-#gK .im{cursor:zoom-in}
+#gK .im,#gP .im{cursor:zoom-in}
+#gP .im{height:240px}
+#gP .bd small{display:block;color:var(--m);margin-top:.2rem}
 .lb button{position:absolute;top:calc(1rem + env(safe-area-inset-top,0));right:1.2rem;font-size:2rem;color:#fff;background:none;border:0;cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0 1.4rem}
 .chips span{background:var(--n);color:#fff;border-radius:99px;padding:.35rem 1rem;font-weight:700;font-size:.9rem}
@@ -134,7 +136,7 @@ footer ul{list-style:none;padding:0}footer li{margin:.3rem 0}footer a{text-decor
 <a class="logo" href="#beranda"><img src="logo.png" alt="Logo SDN BLARU 1">SDN BLARU 1</a>
 <button id="mb" aria-label="Buka menu" aria-expanded="false">☰</button>
 <nav id="nv" aria-label="Menu utama"><ul>
-<li><a href="#beranda">Beranda</a></li><li><a href="#profil">Profil Sekolah</a></li><li><a href="#visi">Visi dan Misi</a></li><li><a href="#guru">Guru dan Tendik</a></li><li><a href="#kegiatan">Kegiatan</a></li><li><a href="#akademik">Akademik</a></li><li><a href="#ppdb">PPDB</a></li><li><a href="#kontak">Kontak</a></li>
+<li><a href="#beranda">Beranda</a></li><li><a href="#profil">Profil Sekolah</a></li><li><a href="#visi">Visi dan Misi</a></li><li><a href="#guru">Guru dan Tendik</a></li><li><a href="#kegiatan">Kegiatan</a></li><li><a href="#prestasi">Prestasi</a></li><li><a href="#akademik">Akademik</a></li><li><a href="#ppdb">PPDB</a></li><li><a href="#kontak">Kontak</a></li>
 </ul></nav>
 </div>
 </header>
@@ -197,6 +199,12 @@ footer ul{list-style:none;padding:0}footer li{margin:.3rem 0}footer a{text-decor
 <h2>Kegiatan</h2>
 <p class="lead">Kegiatan belajar dan pembiasaan di SDN BLARU 1. Ketuk foto untuk memperbesar.</p>
 <div class="gr" id="gK"></div>
+</div></section>
+
+<section id="prestasi"><div class="w rv">
+<h2>Prestasi</h2>
+<p class="lead">Prestasi siswa dan sekolah SDN BLARU 1. Ketuk foto untuk memperbesar.</p>
+<div class="gr" id="gP"></div>
 </div></section>
 
 <section id="akademik"><div class="w rv">
@@ -313,9 +321,26 @@ fill('gK',kegiatan,function(k,i){
   var im=k.foto?'<img src="'+k.foto+'" alt="'+k.judul+'" loading="lazy">':ph(i,ikon[i%4],'Foto belum ada');
   return '<div class="c" data-i="'+i+'"><div class="im">'+im+'</div><div class="bd"><h3>'+k.judul+'</h3><p>'+k.ket+'</p></div></div>';
 });
-/* lightbox: perbesar foto kegiatan */
+/* PRESTASI: unggah foto anak ke folder foto/ di GitHub, lalu tulis nama filenya di sini.
+   Contoh baris:  {prestasi:"Juara 1 Lomba Menggambar", siswa:"Nama Siswa, Kelas 4", ket:"Tingkat Kecamatan, 2026", foto:"foto/juara-gambar.jpg"}
+   Kosongkan foto:"" kalau fotonya belum ada. Tambah prestasi dengan menyalin satu baris, pisahkan dengan koma. */
+var prestasi=[
+  {prestasi:"Nama prestasi 1", siswa:"Nama siswa, kelas", ket:"Tingkat lomba, tahun", foto:""},
+  {prestasi:"Nama prestasi 2", siswa:"Nama siswa, kelas", ket:"Tingkat lomba, tahun", foto:""},
+  {prestasi:"Nama prestasi 3", siswa:"Nama siswa, kelas", ket:"Tingkat lomba, tahun", foto:""}
+];
+fill('gP',prestasi,function(p,i){
+  var im=p.foto?'<img src="'+p.foto+'" alt="'+p.prestasi+' - '+p.siswa+'" loading="lazy">':ph(i,'🏅','Foto belum ada');
+  return '<div class="c" data-i="'+i+'"><div class="im">'+im+'</div><div class="bd"><span class="tg">🏅 Prestasi</span><h3>'+p.prestasi+'</h3><p>'+p.siswa+'</p><small>'+p.ket+'</small></div></div>';
+});
+/* lightbox: perbesar foto kegiatan dan prestasi */
 var lb=$('#lb'),lc=$('#lc');
-$('#gK').onclick=function(e){var c=e.target.closest('.c');if(!c)return;var k=kegiatan[+c.dataset.i];if(!k||!k.foto)return;lc.innerHTML='<figure style="margin:0"><img src="'+k.foto+'" alt="'+k.judul+'"><figcaption>'+k.judul+'</figcaption></figure>';lb.classList.add('o')};
+function zoom(box,list,judul,sub){
+  $(box).onclick=function(e){var c=e.target.closest('.c');if(!c)return;var k=list[+c.dataset.i];if(!k||!k.foto)return;
+    lc.innerHTML='<figure style="margin:0"><img src="'+k.foto+'" alt="'+judul(k)+'"><figcaption>'+judul(k)+(sub(k)?'<br><small style="font-weight:400">'+sub(k)+'</small>':'')+'</figcaption></figure>';lb.classList.add('o')};
+}
+zoom('#gK',kegiatan,function(k){return k.judul},function(){return ''});
+zoom('#gP',prestasi,function(p){return p.prestasi},function(p){return p.siswa});
 function cl(){lb.classList.remove('o')}
 lb.onclick=function(e){if(e.target===lb||e.target.tagName==='BUTTON')cl()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
