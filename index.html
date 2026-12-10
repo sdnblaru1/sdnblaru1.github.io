@@ -366,7 +366,10 @@ function siapkanFoto(k){
     if(kirim===k)fotoSiap=new File([b],'berita.'+(b.type==='image/png'?'png':'jpg'),{type:b.type});
   }).catch(function(){});
 }
-function pesan(k,url){return k.judul+'\n\n'+k.isi[0]+'\n\nBaca selengkapnya: '+url}
+function pesan(k,url){
+  var d=k.isi[0];if(d.length>60)d=d.slice(0,60).replace(/\s+\S*$/,'')+'…';
+  return k.judul+'\n'+d+'\n'+url;
+}
 function bisaKirimFoto(){return !!(fotoSiap&&/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[fotoSiap]}))}
 function bagikan(k){
   var url=location.origin+location.pathname+'#kegiatan-'+slug(k),u=encodeURIComponent(url);
