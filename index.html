@@ -49,7 +49,7 @@ nav ul{display:flex;gap:.1rem;list-style:none;padding:0}
 nav a{display:block;padding:.45rem .6rem;border-radius:8px;color:#dbe5f7;text-decoration:none;font-size:.86rem;font-weight:500}
 nav a:hover,nav a.on{color:var(--n2);background:var(--g)}
 #mb{display:none;background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer}
-@media(max-width:1060px){#mb{display:block}nav{position:fixed;inset:calc(68px + env(safe-area-inset-top,0)) 0 auto 0;background:var(--n2);max-height:0;overflow:hidden;transition:max-height .35s}nav.o{max-height:80vh;overflow:auto}nav ul{flex-direction:column;padding:.5rem 1.25rem 1.2rem}nav a{font-size:1rem;padding:.7rem .8rem}}
+@media(max-width:1200px){#mb{display:block}nav{position:fixed;inset:calc(68px + env(safe-area-inset-top,0)) 0 auto 0;background:var(--n2);max-height:0;overflow:hidden;transition:max-height .35s}nav.o{max-height:80vh;overflow:auto}nav ul{flex-direction:column;padding:.5rem 1.25rem 1.2rem}nav a{font-size:1rem;padding:.7rem .8rem}}
 /* placeholder photos */
 .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:100%;width:100%;color:#fff;background:linear-gradient(135deg,hsl(var(--h,215) 65% 28%),hsl(calc(var(--h,215) + 25) 60% 42%))}
 .ph b{font-size:3rem;font-weight:400}.ph small{background:rgba(0,0,0,.35);padding:.15rem .6rem;border-radius:99px;font-size:.72rem}
@@ -102,7 +102,22 @@ ul.mi{padding-left:1.2rem;color:var(--m)}ul.mi li{margin:.35rem 0}
 .lb.o{display:grid}.lb .ph{width:min(760px,100%);height:min(70vh,520px);border-radius:var(--r)}
 .lb img{max-width:100%;max-height:78vh;border-radius:var(--r);display:block;margin:0 auto}
 .lb figcaption{color:#fff;text-align:center;margin-top:.8rem;font-weight:600}
-#gK .im,#gP .im{cursor:zoom-in}
+#gE .im,#gP .im{cursor:zoom-in}
+#gE .im{height:220px}
+a.nw{display:block;text-decoration:none;transition:transform .2s}a.nw:hover{transform:translateY(-4px)}
+.nw .more{display:inline-block;margin-top:.7rem;font-weight:700;color:var(--n);font-size:.9rem}
+.art{max-width:760px;margin-inline:auto}
+.art img,.art .ph{width:100%;height:auto;min-height:260px;border-radius:var(--r);margin:1.2rem 0;display:flex}
+.art img{display:block;min-height:0}
+.art p{margin-bottom:1rem}.art time{color:var(--m);font-size:.9rem}
+.vw{display:flex;align-items:center;gap:.35rem;color:var(--m);font-size:.85rem;margin:.2rem 0}
+.bt{background:var(--bg);padding:3.5rem 0}
+.bl{display:grid;gap:1.2rem;margin:1.6rem 0}
+.bi{display:grid;grid-template-columns:260px 1fr;gap:1.3rem;align-items:start;text-decoration:none;background:#fff;border:1px solid #e3eaf6;border-radius:var(--r);padding:1rem}
+.bi .im{height:170px;border-radius:12px;overflow:hidden}
+.bi h3{font-size:1.2rem}.bi p{color:var(--m);font-size:.93rem}.bi b{color:var(--n);font-size:.9rem}
+@media(max-width:640px){.bi{grid-template-columns:1fr}.bi .im{height:200px}}
+[hidden]{display:none!important}
 #gP .im{height:240px}
 #gP .bd small{display:block;color:var(--m);margin-top:.2rem}
 .lb button{position:absolute;top:calc(1rem + env(safe-area-inset-top,0));right:1.2rem;font-size:2rem;color:#fff;background:none;border:0;cursor:pointer}
@@ -136,7 +151,7 @@ footer ul{list-style:none;padding:0}footer li{margin:.3rem 0}footer a{text-decor
 <a class="logo" href="#beranda"><img src="logo.png" alt="Logo SDN BLARU 1">SDN BLARU 1</a>
 <button id="mb" aria-label="Buka menu" aria-expanded="false">☰</button>
 <nav id="nv" aria-label="Menu utama"><ul>
-<li><a href="#beranda">Beranda</a></li><li><a href="#profil">Profil Sekolah</a></li><li><a href="#visi">Visi dan Misi</a></li><li><a href="#guru">Guru dan Tendik</a></li><li><a href="#kegiatan">Kegiatan</a></li><li><a href="#prestasi">Prestasi</a></li><li><a href="#akademik">Akademik</a></li><li><a href="#ppdb">PPDB</a></li><li><a href="#kontak">Kontak</a></li>
+<li><a href="#beranda">Beranda</a></li><li><a href="#profil">Profil Sekolah</a></li><li><a href="#visi">Visi dan Misi</a></li><li><a href="#guru">Guru dan Tendik</a></li><li><a href="#kegiatan">Berita Kegiatan</a></li><li><a href="#ekskul">Ekstrakurikuler</a></li><li><a href="#prestasi">Prestasi</a></li><li><a href="#akademik">Akademik</a></li><li><a href="#ppdb">PPDB</a></li><li><a href="#kontak">Kontak</a></li>
 </ul></nav>
 </div>
 </header>
@@ -157,6 +172,11 @@ footer ul{list-style:none;padding:0}footer li{margin:.3rem 0}footer a{text-decor
 <div><strong>82</strong>Siswa<em>Tahun Ajaran 2026/2027</em></div>
 <div><strong>9</strong>Guru dan Tendik<em>Data Resmi Sekolah</em></div>
 <div><strong>6</strong>Tingkat Kelas<em>kelas 1 sampai 6</em></div>
+</div></div>
+<div class="bt"><div class="w">
+<h2>Berita Terbaru</h2>
+<div class="bl" id="bT"></div>
+<a class="btn" href="#kegiatan">Lihat semua berita</a>
 </div></div>
 </section>
 
@@ -196,9 +216,18 @@ footer ul{list-style:none;padding:0}footer li{margin:.3rem 0}footer a{text-decor
 </div></section>
 
 <section id="kegiatan"><div class="w rv">
-<h2>Kegiatan</h2>
-<p class="lead">Dokumentasi Kegiatan SDN BLARU 1. Ketuk foto untuk memperbesar.</p>
+<div id="daftar">
+<h2>Berita Kegiatan</h2>
+<p class="lead">Kabar kegiatan SDN BLARU 1. Ketuk berita untuk membaca selengkapnya.</p>
 <div class="gr" id="gK"></div>
+</div>
+<article class="art" id="baca" hidden></article>
+</div></section>
+
+<section id="ekskul"><div class="w rv">
+<h2>Ekstrakurikuler</h2>
+<p class="lead">Wadah siswa mengembangkan bakat dan minat. Ketuk foto untuk memperbesar.</p>
+<div class="gr" id="gE"></div>
 </div></section>
 
 <section id="prestasi"><div class="w rv">
@@ -307,19 +336,62 @@ fill('gG',guru,function(g,i){
   var im=g.foto?'<img src="'+g.foto+'" alt="'+g.nama+'" loading="lazy">':ph(i,'👤','Foto belum ada');
   return '<div class="c tc"><div class="im">'+im+'</div><div class="bd"><h3>'+g.nama+'</h3><p>'+g.jabatan+'</p></div></div>';
 });
-/* KEGIATAN: unggah foto ke folder foto/ di GitHub, lalu tulis nama filenya di sini.
-   Contoh baris:  {judul:"Upacara Bendera", ket:"Setiap hari Senin pagi.", foto:"foto/upacara.jpg"}
-   Kosongkan foto:"" kalau fotonya belum ada. Tambah kegiatan dengan menyalin satu baris, pisahkan dengan koma. */
+/* BERITA KEGIATAN: salin satu blok { ... } untuk menambah berita (berita terbaru taruh paling atas).
+   tanggal boleh dikosongkan "", contoh isi: "10 Desember 2026". Tiap kalimat di dalam isi:[ ] menjadi satu paragraf. */
 var kegiatan=[
-  {judul:"Minum Obat Cacing",  ket:"Minum obat cacing merupakan upaya menjaga kesehatan tubuh dengan mencegah dan mengatasi infeksi cacing di dalam tubuh agar anak tetap sehat, aktif, dan tumbuh optimal.", foto:"kegiatan-minumobat.jpeg"},
-  {judul:"Latihan Banjari",   ket:"Latihan Banjari merupakan kegiatan berlatih memainkan alat musik rebana dan melantunkan selawat Nabi secara bersama-sama untuk meningkatkan kekompakan, keterampilan bermusik, serta menumbuhkan kecintaan kepada Nabi Muhammad SAW.", foto:"kegiatan-banjari.jpeg"},
-  {judul:"Rapat Persiapan SAS",          ket:"Rapat Persiapan SAS (Sumatif Akhir Semester) merupakan kegiatan koordinasi guru untuk mempersiapkan pelaksanaan ujian akhir semester agar berjalan tertib, lancar, dan sesuai dengan jadwal serta ketentuan yang telah ditetapkan.", foto:"kegiatan-rapat.jpeg"},
-  {judul:"Kegiatan TIK",   ket:"Kegiatan TIK (Teknologi Informasi dan Komunikasi) merupakan kegiatan pembelajaran untuk mengenalkan dan melatih keterampilan siswa dalam menggunakan komputer, mengoperasikan aplikasi dasar, serta meningkatkan kreativitas dan literasi digital.", foto:"kegiatan-tik.jpeg"}
+  {judul:"Minum Obat Cacing", tanggal:"", foto:"kegiatan-minumobat.jpeg",
+   isi:["Minum obat cacing merupakan upaya menjaga kesehatan tubuh dengan mencegah dan mengatasi infeksi cacing di dalam tubuh agar anak tetap sehat, aktif, dan tumbuh optimal.",
+        "Kegiatan ini diharapkan menumbuhkan kebiasaan hidup bersih dan sehat, baik di sekolah maupun di rumah."]},
+  {judul:"Latihan Banjari", tanggal:"", foto:"kegiatan-banjari.jpeg",
+   isi:["Latihan Banjari merupakan kegiatan berlatih memainkan alat musik rebana dan melantunkan selawat Nabi secara bersama-sama untuk meningkatkan kekompakan, keterampilan bermusik, serta menumbuhkan kecintaan kepada Nabi Muhammad SAW.",
+        "Melalui latihan rutin, siswa belajar disiplin, percaya diri, dan bekerja sama dalam satu kelompok."]},
+  {judul:"Rapat Persiapan SAS", tanggal:"", foto:"kegiatan-rapat.jpeg",
+   isi:["Rapat Persiapan SAS (Sumatif Akhir Semester) merupakan kegiatan koordinasi guru untuk mempersiapkan pelaksanaan ujian akhir semester agar berjalan tertib, lancar, dan sesuai dengan jadwal serta ketentuan yang telah ditetapkan.",
+        "Melalui rapat ini, guru menyamakan persiapan agar siswa dapat mengikuti ujian dengan tenang."]},
+  {judul:"Kegiatan TIK", tanggal:"", foto:"kegiatan-tik.jpeg",
+   isi:["Kegiatan TIK (Teknologi Informasi dan Komunikasi) merupakan kegiatan pembelajaran untuk mengenalkan dan melatih keterampilan siswa dalam menggunakan komputer, mengoperasikan aplikasi dasar, serta meningkatkan kreativitas dan literasi digital.",
+        "Pembelajaran ini diharapkan membekali siswa agar mampu memakai teknologi secara bijak."]}
 ];
-var ikon=['📖','🌅','⚽','🎭'];
+function gambar(foto,alt,i,icon){return foto?'<img src="'+foto+'" alt="'+alt+'" loading="lazy">':ph(i,icon,'Foto belum ada')}
+/* PENGHITUNG PEMBACA: memakai layanan gratis Abacus. Hitungan melekat pada judul berita. */
+var HITUNG='https://abacus.jasoncameron.dev', RUANG='sdnblaru1';
+var mata='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+function lihat(i){return '<span class="vw" title="Jumlah dibaca">'+mata+'<span data-v="'+i+'">–</span> kali dibaca</span>'}
+function hitung(i,tambah){
+  var kunci=('berita-'+kegiatan[i].judul.toLowerCase().replace(/[^a-z0-9]+/g,'-')).slice(0,64);
+  var sudah=false;try{sudah=!!sessionStorage.getItem(kunci)}catch(e){}
+  var naik=tambah&&!sudah;
+  if(naik){try{sessionStorage.setItem(kunci,'1')}catch(e){}}
+  fetch(HITUNG+(naik?'/hit/':'/get/')+RUANG+'/'+kunci,{cache:'no-store'})
+    .then(function(r){if(r.status===404)return {value:0};if(!r.ok)throw 0;return r.json()})
+    .then(function(d){$$('[data-v="'+i+'"]').forEach(function(el){el.textContent=Number(d.value).toLocaleString('id-ID')})})
+    .catch(function(){});
+}
 fill('gK',kegiatan,function(k,i){
-  var im=k.foto?'<img src="'+k.foto+'" alt="'+k.judul+'" loading="lazy">':ph(i,ikon[i%4],'Foto belum ada');
-  return '<div class="c" data-i="'+i+'"><div class="im">'+im+'</div><div class="bd"><h3>'+k.judul+'</h3><p>'+k.ket+'</p></div></div>';
+  var ring=k.isi[0].length>100?k.isi[0].slice(0,100).replace(/\s+\S*$/,'')+'…':k.isi[0];
+  return '<a class="c nw" href="#kegiatan-'+i+'"><div class="im">'+gambar(k.foto,k.judul,i,'📰')+'</div><div class="bd">'+(k.tanggal?'<small>'+k.tanggal+'</small>':'')+'<h3>'+k.judul+'</h3>'+lihat(i)+'<p>'+ring+'</p><span class="more">Baca selengkapnya</span></div></a>';
+});
+fill('bT',kegiatan.slice(0,3),function(k,i){
+  var ring=k.isi[0].length>170?k.isi[0].slice(0,170).replace(/\s+\S*$/,'')+'…':k.isi[0];
+  return '<a class="bi" href="#kegiatan-'+i+'"><div class="im">'+gambar(k.foto,k.judul,i,'📰')+'</div><div><h3>'+k.judul+'</h3>'+(k.tanggal?'<small>'+k.tanggal+'</small>':'')+lihat(i)+'<p>'+ring+'</p><b>Baca selengkapnya</b></div></a>';
+});
+function baca(id){
+  var m=/^kegiatan-(\d+)$/.exec(id),k=m&&kegiatan[+m[1]];
+  $('#daftar').hidden=!!k;$('#baca').hidden=!k;
+  if(k)$('#baca').innerHTML='<p><a class="btn" href="#kegiatan">Kembali ke daftar berita</a></p><h2>'+k.judul+'</h2>'+(k.tanggal?'<time>'+k.tanggal+'</time>':'')+lihat(+m[1])+gambar(k.foto,k.judul,+m[1],'📰')+k.isi.map(function(p){return '<p>'+p+'</p>'}).join('');
+  if(k)hitung(+m[1],true);
+  else if(id==='kegiatan'||id===''||id==='beranda')kegiatan.forEach(function(_,i){hitung(i,false)});
+  return k;
+}
+/* EKSTRAKURIKULER: ganti nama, deskripsi, dan nama file foto sesuai yang ada di sekolah. */
+var ekskul=[
+  {nama:"Pramuka",  ket:"Melatih kemandirian, kedisiplinan, dan kerja sama.", foto:""},
+  {nama:"Banjari",  ket:"Berlatih rebana dan melantunkan selawat bersama.", foto:"kegiatan-banjari.jpeg"},
+  {nama:"Olahraga", ket:"Menjaga kebugaran dan menumbuhkan sportivitas.", foto:""},
+  {nama:"Seni Tari",ket:"Mengenal dan melestarikan budaya melalui gerak.", foto:""}
+];
+fill('gE',ekskul,function(e,i){
+  return '<div class="c" data-i="'+i+'"><div class="im" tabindex="0" role="button" aria-label="Perbesar foto '+e.nama+'">'+gambar(e.foto,e.nama,i+4,'⭐')+'</div><div class="bd"><h3>'+e.nama+'</h3><p>'+e.ket+'</p></div></div>';
 });
 /* PRESTASI: unggah foto anak ke folder foto/ di GitHub, lalu tulis nama filenya di sini.
    Contoh baris:  {prestasi:"Juara 1 Lomba Menggambar", siswa:"Nama Siswa, Kelas 4", ket:"Tingkat Kecamatan, 2026", foto:"foto/juara-gambar.jpg"}
@@ -339,7 +411,9 @@ function zoom(box,list,judul,sub){
   $(box).onclick=function(e){var c=e.target.closest('.c');if(!c)return;var k=list[+c.dataset.i];if(!k||!k.foto)return;
     lc.innerHTML='<figure style="margin:0"><img src="'+k.foto+'" alt="'+judul(k)+'"><figcaption>'+judul(k)+(sub(k)?'<br><small style="font-weight:400">'+sub(k)+'</small>':'')+'</figcaption></figure>';lb.classList.add('o')};
 }
-zoom('#gK',kegiatan,function(k){return k.judul},function(){return ''});
+$('#gE').onclick=function(ev){var c=ev.target.closest('.c');if(!c)return;var e=ekskul[+c.dataset.i];
+  lc.innerHTML='<figure style="margin:0">'+gambar(e.foto,e.nama,+c.dataset.i+4,'⭐')+'<figcaption>'+e.nama+'<br><small style="font-weight:400">'+e.ket+'</small></figcaption></figure>';lb.classList.add('o')};
+$('#gE').onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ev.target.click()}};
 zoom('#gP',prestasi,function(p){return p.prestasi},function(p){return p.siswa});
 function cl(){lb.classList.remove('o')}
 lb.onclick=function(e){if(e.target===lb||e.target.tagName==='BUTTON')cl()};
@@ -367,12 +441,14 @@ $('#yr').textContent=new Date().getFullYear();
 var pages=$$('main>section'),links=$$('nav a'),ttl0=document.title;
 function show(){
   var id=decodeURIComponent(location.hash.slice(1)),cur=pages[0];
-  pages.forEach(function(s){if(s.id===id)cur=s});
+  var hal=id.indexOf('kegiatan-')===0?'kegiatan':id;
+  pages.forEach(function(s){if(s.id===hal)cur=s});
+  var berita=baca(id);
   pages.forEach(function(s){s.classList.toggle('pg',s===cur)});
   var act=null;
   links.forEach(function(a){var on=a.getAttribute('href')==='#'+cur.id;a.classList.toggle('on',on);if(on)act=a});
   $$('.rv',cur).forEach(function(e){e.classList.add('v')});
-  document.title=(act&&cur.id!=='beranda')?act.textContent+' – SDN BLARU 1':ttl0;
+  document.title=(act&&cur.id!=='beranda')?(berita?berita.judul:act.textContent)+' – SDN BLARU 1':ttl0;
   scrollTo({top:0,behavior:'instant'});
 }
 addEventListener('hashchange',show);
