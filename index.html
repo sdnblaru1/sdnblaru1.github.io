@@ -352,9 +352,19 @@ var kegiatan=[
 ];
 function slug(k){return k.judul.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
 var ikonBagi='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
+var kirim=null,fotoSiap=null;
+function siapkanFoto(k){
+  kirim=k;fotoSiap=null;
+  if(!k.foto||!window.File)return;
+  fetch(k.foto).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
+    if(kirim===k)fotoSiap=new File([b],'berita.'+(b.type==='image/png'?'png':'jpg'),{type:b.type});
+  }).catch(function(){});
+}
+function pesan(k,url){return '*'+k.judul+'*\n\n'+k.isi[0]+'\n\nBaca selengkapnya: '+url}
+function bisaKirimFoto(){return !!(fotoSiap&&/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[fotoSiap]}))}
 function bagikan(k){
   var url=location.origin+location.pathname+'#kegiatan-'+slug(k),u=encodeURIComponent(url);
-  return '<div class="bg"><strong>Bagikan berita ini</strong><button type="button" data-bagi="'+url+'">'+ikonBagi+'Bagikan</button><a class="w1" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(k.judul+' - SDN BLARU 1 '+url)+'">WhatsApp</a><a class="f1" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+u+'">Facebook</a></div>';
+  return '<div class="bg"><strong>Bagikan berita ini</strong><button type="button" data-bagi="'+url+'">'+ikonBagi+'Bagikan</button><a class="w1" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(pesan(k,url))+'">WhatsApp</a><a class="f1" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+u+'">Facebook</a></div>';
 }
 function gambar(foto,alt,i,icon){return foto?'<img src="'+foto+'" alt="'+alt+'" loading="lazy">':ph(i,icon,'Foto belum ada')}
 /* PENGHITUNG PEMBACA: memakai layanan gratis Abacus. Hitungan melekat pada judul berita. */
@@ -384,11 +394,16 @@ function baca(id){
   var k=kegiatan[n];
   $('#daftar').hidden=!!k;$('#baca').hidden=!k;
   if(k)$('#baca').innerHTML='<p><a class="btn" href="#kegiatan">Kembali ke daftar berita</a></p><h2>'+k.judul+'</h2>'+(k.tanggal?'<time>'+k.tanggal+'</time>':'')+lihat(n)+gambar(k.foto,k.judul,n,'📰')+k.isi.map(function(p){return '<p>'+p+'</p>'}).join('')+bagikan(k);
-  if(k)hitung(n,true);
+  if(k){siapkanFoto(k);hitung(n,true)}
   else if(id==='kegiatan'||id===''||id==='beranda')kegiatan.forEach(function(_,i){hitung(i,false)});
   return k;
 }
 $('#baca').onclick=function(e){
+  if(e.target.closest('.w1,[data-bagi]')&&bisaKirimFoto()){
+    e.preventDefault();
+    var tautan=$('#baca [data-bagi]').getAttribute('data-bagi');
+    navigator.share({files:[fotoSiap],text:pesan(kirim,tautan)}).catch(function(){});return;
+  }
   var b=e.target.closest('[data-bagi]');if(!b)return;
   var url=b.getAttribute('data-bagi');
   if(navigator.share){navigator.share({title:$('#baca h2').textContent,url:url}).catch(function(){});return}
@@ -397,10 +412,10 @@ $('#baca').onclick=function(e){
 };
 /* EKSTRAKURIKULER: ganti nama, deskripsi, dan nama file foto sesuai yang ada di sekolah. */
 var ekskul=[
-  {nama:"MTQ",  ket:"MTQ (Musabaqah Tilawatil Qur'an) merupakan kegiatan untuk mengembangkan kemampuan siswa dalam membaca dan melantunkan ayat suci Al-Qur'an dengan baik dan benar sesuai kaidah tajwid dan makhraj huruf. Kegiatan ini bertujuan menumbuhkan kecintaan terhadap Al-Qur'an, meningkatkan kemampuan religius, serta membentuk karakter siswa yang beriman dan berakhlak mulia.", foto:""},
-  {nama:"BANJARI",  ket:"Banjari merupakan kegiatan pengembangan bakat dan kreativitas siswa dalam seni musik Islami melalui permainan alat musik rebana dan lantunan selawat. Kegiatan ini bertujuan menumbuhkan karakter religius, kekompakan, kedisiplinan, serta kecintaan terhadap seni Islami.", foto:"kegiatan-banjari.jpeg"},
-  {nama:"PRAMUKA", ket:"Pramuka merupakan kegiatan untuk membentuk karakter peserta didik yang disiplin, mandiri, bertanggung jawab, tangguh, dan memiliki jiwa gotong royong melalui kegiatan kepramukaan yang menyenangkan. Kegiatan dilaksanakan setiap hari Sabtu.", foto:""},
-  {nama:"TIK",ket:"TIK merupakan kegiatan pengembangan keterampilan siswa dalam mengenal dan mengoperasikan komputer, mempelajari teknologi digital, serta mengasah kreativitas dan kemampuan menggunakan teknologi secara bijak. Kegiatan dilaksanakan setiap hari Kamis.", foto:""}
+  {nama:"Pramuka",  ket:"Melatih kemandirian, kedisiplinan, dan kerja sama.", foto:""},
+  {nama:"Banjari",  ket:"Berlatih rebana dan melantunkan selawat bersama.", foto:"kegiatan-banjari.jpeg"},
+  {nama:"Olahraga", ket:"Menjaga kebugaran dan menumbuhkan sportivitas.", foto:""},
+  {nama:"Seni Tari",ket:"Mengenal dan melestarikan budaya melalui gerak.", foto:""}
 ];
 fill('gE',ekskul,function(e,i){
   return '<div class="c" data-i="'+i+'"><div class="im" tabindex="0" role="button" aria-label="Perbesar foto '+e.nama+'">'+gambar(e.foto,e.nama,i+4,'⭐')+'</div><div class="bd"><h3>'+e.nama+'</h3><p>'+e.ket+'</p></div></div>';
