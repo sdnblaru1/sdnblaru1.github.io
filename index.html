@@ -117,6 +117,10 @@ a.nw{display:block;text-decoration:none;transition:transform .2s}a.nw:hover{tran
 .bi .im{height:170px;border-radius:12px;overflow:hidden}
 .bi h3{font-size:1.2rem}.bi p{color:var(--m);font-size:.93rem}.bi b{color:var(--n);font-size:.9rem}
 @media(max-width:640px){.bi{grid-template-columns:1fr}.bi .im{height:200px}}
+.bg{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;border-top:1px solid #d5deef;margin-top:1.6rem;padding-top:1.2rem}
+.bg strong{color:var(--n);margin-right:.3rem}
+.bg a,.bg button{display:inline-flex;align-items:center;gap:.45rem;font:700 .9rem var(--f);padding:.55rem 1.1rem;border-radius:99px;border:0;background:var(--n);color:#fff;text-decoration:none;cursor:pointer}
+.bg a.w1{background:#25d366;color:#06351a}.bg a.f1{background:#1877f2}
 [hidden]{display:none!important}
 #gP .im{height:240px}
 #gP .bd small{display:block;color:var(--m);margin-top:.2rem}
@@ -346,6 +350,12 @@ var kegiatan=[
   {judul:"ASAH KREATIVITAS DAN KETERAMPILAN DIGITAL, SISWA SDN BLARU 1 IKUTI EKSTRAKURIKULER TIK", tanggal:"", foto:"kegiatan-tik.jpeg",
    isi:["SDN Blaru 1 terus berupaya membekali peserta didik dengan keterampilan yang sesuai dengan perkembangan zaman. Salah satunya melalui kegiatan ekstrakurikuler Teknologi Informasi dan Komunikasi (TIK) yang dilaksanakan secara rutin setiap hari Kamis. Kegiatan ini diikuti oleh siswa dengan penuh antusias sebagai wadah untuk mengenal dunia teknologi komputer sejak dini. Dengan memanfaatkan laptop sekolah, siswa belajar mengenal perangkat komputer, memahami fungsi dasar teknologi, serta mengembangkan keterampilan dalam mengoperasikan komputer. Dalam setiap pertemuan, siswa mendapatkan pengalaman belajar secara langsung melalui berbagai materi dan praktik sederhana yang disesuaikan dengan tingkat kemampuan mereka. Kegiatan ini juga melatih ketelitian, kreativitas, kemandirian, dan kemampuan memecahkan masalah. Selain keterampilan teknis, peserta didik juga diperkenalkan pada pentingnya menggunakan teknologi secara bijak, aman, dan bertanggung jawab. Melalui kegiatan ekstrakurikuler TIK yang rutin dilaksanakan setiap hari Kamis, SDN Blaru 1 berharap dapat mempersiapkan peserta didik agar lebih siap menghadapi perkembangan teknologi digital serta memiliki bekal keterampilan untuk masa depan."]}
 ];
+function slug(k){return k.judul.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+var ikonBagi='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
+function bagikan(k){
+  var url=location.origin+location.pathname+'#kegiatan-'+slug(k),u=encodeURIComponent(url);
+  return '<div class="bg"><strong>Bagikan berita ini</strong><button type="button" data-bagi="'+url+'">'+ikonBagi+'Bagikan</button><a class="w1" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(k.judul+' - SDN BLARU 1 '+url)+'">WhatsApp</a><a class="f1" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+u+'">Facebook</a></div>';
+}
 function gambar(foto,alt,i,icon){return foto?'<img src="'+foto+'" alt="'+alt+'" loading="lazy">':ph(i,icon,'Foto belum ada')}
 /* PENGHITUNG PEMBACA: memakai layanan gratis Abacus. Hitungan melekat pada judul berita. */
 var HITUNG='https://abacus.jasoncameron.dev', RUANG='sdnblaru1';
@@ -363,20 +373,28 @@ function hitung(i,tambah){
 }
 fill('gK',kegiatan,function(k,i){
   var ring=k.isi[0].length>100?k.isi[0].slice(0,100).replace(/\s+\S*$/,'')+'…':k.isi[0];
-  return '<a class="c nw" href="#kegiatan-'+i+'"><div class="im">'+gambar(k.foto,k.judul,i,'📰')+'</div><div class="bd">'+(k.tanggal?'<small>'+k.tanggal+'</small>':'')+'<h3>'+k.judul+'</h3>'+lihat(i)+'<p>'+ring+'</p><span class="more">Baca selengkapnya</span></div></a>';
+  return '<a class="c nw" href="#kegiatan-'+slug(k)+'"><div class="im">'+gambar(k.foto,k.judul,i,'📰')+'</div><div class="bd">'+(k.tanggal?'<small>'+k.tanggal+'</small>':'')+'<h3>'+k.judul+'</h3>'+lihat(i)+'<p>'+ring+'</p><span class="more">Baca selengkapnya</span></div></a>';
 });
 fill('bT',kegiatan.slice(0,3),function(k,i){
   var ring=k.isi[0].length>170?k.isi[0].slice(0,170).replace(/\s+\S*$/,'')+'…':k.isi[0];
-  return '<a class="bi" href="#kegiatan-'+i+'"><div class="im">'+gambar(k.foto,k.judul,i,'📰')+'</div><div><h3>'+k.judul+'</h3>'+(k.tanggal?'<small>'+k.tanggal+'</small>':'')+lihat(i)+'<p>'+ring+'</p><b>Baca selengkapnya</b></div></a>';
+  return '<a class="bi" href="#kegiatan-'+slug(k)+'"><div class="im">'+gambar(k.foto,k.judul,i,'📰')+'</div><div><h3>'+k.judul+'</h3>'+(k.tanggal?'<small>'+k.tanggal+'</small>':'')+lihat(i)+'<p>'+ring+'</p><b>Baca selengkapnya</b></div></a>';
 });
 function baca(id){
-  var m=/^kegiatan-(\d+)$/.exec(id),k=m&&kegiatan[+m[1]];
+  var n=-1;kegiatan.forEach(function(x,i){if(id==='kegiatan-'+slug(x))n=i});
+  var k=kegiatan[n];
   $('#daftar').hidden=!!k;$('#baca').hidden=!k;
-  if(k)$('#baca').innerHTML='<p><a class="btn" href="#kegiatan">Kembali ke daftar berita</a></p><h2>'+k.judul+'</h2>'+(k.tanggal?'<time>'+k.tanggal+'</time>':'')+lihat(+m[1])+gambar(k.foto,k.judul,+m[1],'📰')+k.isi.map(function(p){return '<p>'+p+'</p>'}).join('');
-  if(k)hitung(+m[1],true);
+  if(k)$('#baca').innerHTML='<p><a class="btn" href="#kegiatan">Kembali ke daftar berita</a></p><h2>'+k.judul+'</h2>'+(k.tanggal?'<time>'+k.tanggal+'</time>':'')+lihat(n)+gambar(k.foto,k.judul,n,'📰')+k.isi.map(function(p){return '<p>'+p+'</p>'}).join('')+bagikan(k);
+  if(k)hitung(n,true);
   else if(id==='kegiatan'||id===''||id==='beranda')kegiatan.forEach(function(_,i){hitung(i,false)});
   return k;
 }
+$('#baca').onclick=function(e){
+  var b=e.target.closest('[data-bagi]');if(!b)return;
+  var url=b.getAttribute('data-bagi');
+  if(navigator.share){navigator.share({title:$('#baca h2').textContent,url:url}).catch(function(){});return}
+  if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){toast('Tautan berita sudah disalin.')},function(){toast('Salin tautan ini: '+url)})}
+  else toast('Salin tautan ini: '+url);
+};
 /* EKSTRAKURIKULER: ganti nama, deskripsi, dan nama file foto sesuai yang ada di sekolah. */
 var ekskul=[
   {nama:"Pramuka",  ket:"Melatih kemandirian, kedisiplinan, dan kerja sama.", foto:""},
