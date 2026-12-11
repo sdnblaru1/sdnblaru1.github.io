@@ -361,6 +361,7 @@ footer .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))
 <a class="fb" href="https://www.facebook.com/p/SDN-BLARU-1-100090785485832/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.900v-8.400H7.100V12h3V9.400c0-3 1.800-4.700 4.500-4.700 1.300 0 2.700.2 2.700.2v3h-1.500c-1.500 0-2 .9-2 1.900V12h3.400l-.5 3.500h-2.900v8.400A12 12 0 0 0 24 12z"/></svg><span>Facebook<small>SDN BLARU 1</small></span></a>
 </div></div>
 </div>
+<p class="cp" title="Jumlah kunjungan ke website ini">👁 Website ini sudah dilihat <strong id="kunjungan">–</strong> kali</p>
 <p class="cp">© <span id="yr">2026</span> SDN BLARU 1, Kec. Badas, Kab. Kediri, Jawa Timur.</p>
 </div></footer>
 
@@ -452,6 +453,17 @@ function hitung(i,tambah){
     .then(function(d){$$('[data-v="'+i+'"]').forEach(function(el){el.textContent=Number(d.value).toLocaleString('id-ID')})})
     .catch(function(){});
 }
+/* PENGHITUNG KUNJUNGAN WEBSITE: bertambah sekali tiap sesi kunjungan (muat ulang tidak dihitung lagi). */
+(function(){
+  var sudah=false;try{sudah=!!sessionStorage.getItem('kunjungan-situs')}catch(e){}
+  fetch(HITUNG+(sudah?'/get/':'/hit/')+RUANG+'/kunjungan-situs',{cache:'no-store'})
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(d){
+      try{sessionStorage.setItem('kunjungan-situs','1')}catch(e){}
+      $('#kunjungan').textContent=Number(d.value).toLocaleString('id-ID');
+    })
+    .catch(function(){});
+})();
 fill('gK',kegiatan,function(k,i){
   var ring=k.isi[0].length>100?k.isi[0].slice(0,100).replace(/\s+\S*$/,'')+'…':k.isi[0];
   return '<a class="c nw" href="#kegiatan-'+slug(k)+'"><div class="im">'+gambar(k.foto,k.judul,i,'📰')+'</div><div class="bd">'+(k.tanggal?'<small>'+k.tanggal+'</small>':'')+'<h3>'+k.judul+'</h3>'+lihat(i)+'<p>'+ring+'</p><span class="more">Baca selengkapnya</span></div></a>';
