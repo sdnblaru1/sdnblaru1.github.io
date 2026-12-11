@@ -487,7 +487,7 @@ function kotakKomentar(){
   '<form id="kmForm"><label for="kmNama">Nama</label><input id="kmNama" maxlength="50" required>'+
   '<label for="kmIsi">Komentar</label><textarea id="kmIsi" rows="4" maxlength="500" required></textarea>'+
   '<input id="kmWeb" class="jebak" tabindex="-1" autocomplete="off" aria-hidden="true">'+
-  '<p class="cat">Komentar tampil setelah disetujui admin sekolah. Jangan menulis nomor HP, alamat, atau data pribadi.</p>'+
+  '<p class="cat">Komentar langsung tampil, gunakan bahasa yang sopan. Jangan menulis nomor HP, alamat, atau data pribadi.</p>'+
   '<button class="btn" type="submit">Kirim komentar</button></form></div>';
 }
 function komentar(k){
@@ -514,7 +514,7 @@ function komentar(k){
     tombol.disabled=true;tombol.textContent='Mengirim…';
     fetch(CONFIG.komentar,{method:'POST',body:new URLSearchParams({berita:id,nama:nama,isi:isi,web:$('#kmWeb').value})})
       .then(function(r){if(!r.ok)throw 0;return r.json()})
-      .then(function(d){if(!d.ok)throw 0;form.reset();toast('Komentar terkirim. Menunggu persetujuan sekolah.')})
+      .then(function(d){if(!d.ok)throw 0;form.reset();toast('Komentar terkirim.');komentar(k)})
       .catch(function(){toast('Komentar gagal dikirim. Periksa internet lalu coba lagi.')})
       .then(function(){tombol.disabled=false;tombol.textContent='Kirim komentar'});
   };
