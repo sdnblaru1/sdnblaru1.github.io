@@ -622,5 +622,80 @@ show();
 [].forEach.call(document.querySelectorAll('.st strong'),function(el){var n=+el.textContent,t0;
 function f(t){t0=t0||t;var p=Math.min((t-t0)/1600,1);el.textContent=Math.round(n*p);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})})();
 </script>
+<!-- ===== LAGU LATAR =====
+     Taruh file lagu bernama lagu.mp3 di folder yang sama dengan index.html.
+     Jika lagu.mp3 belum ada, website memutar melodi pendek bawaan. -->
+<style>
+#msk{left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0));background:var(--n);color:#fff;border:3px solid var(--g);font-size:1.3rem}
+#msh{position:fixed;left:5rem;bottom:calc(1.35rem + env(safe-area-inset-bottom,0));z-index:60;background:var(--n2);color:#fff;padding:.4rem .8rem;border-radius:10px;font-size:.82rem;max-width:calc(100% - 10rem);box-shadow:0 6px 18px rgba(0,0,0,.28)}
+</style>
+<button class="fab" id="msk" type="button" aria-label="Putar lagu">▶️</button>
+<div id="msh" hidden>Ketuk layar untuk memutar lagu 🎵</div>
+<audio id="lagu" src="lagu.mp3" loop preload="auto"></audio>
+<script>
+(function(){
+  var a=document.getElementById('lagu'),b=document.getElementById('msk'),h=document.getElementById('msh');
+  var AC=window.AudioContext||window.webkitAudioContext;
+  var ctx,gain,pakaiMelodi=false,bunyi=false,dijeda=false,i=0,waktu=0;
+  /* melodi bawaan: [frekuensi nada, panjang ketukan] */
+  var nada=[[523,1],[659,1],[784,1],[659,1],[880,1],[784,1],[659,2],[698,1],[659,1],[587,1],[659,1],[587,2],[392,2],
+            [523,1],[659,1],[784,1],[1047,1],[988,1],[880,1],[784,2],[880,1],[784,1],[659,1],[587,1],[523,4]];
+
+  function tampil(ya){
+    bunyi=ya;
+    b.textContent=ya?'⏸️':'▶️';
+    b.setAttribute('aria-label',ya?'Jeda lagu':'Putar lagu');
+    if(ya||dijeda)h.hidden=true;
+  }
+  function jadwal(){
+    if(!ctx||ctx.state!=='running')return;
+    if(waktu<ctx.currentTime)waktu=ctx.currentTime+.05;
+    while(waktu<ctx.currentTime+.5){
+      var n=nada[i],d=n[1]*.32,o=ctx.createOscillator(),g=ctx.createGain();
+      o.type='triangle';o.frequency.value=n[0];
+      g.gain.setValueAtTime(0,waktu);
+      g.gain.linearRampToValueAtTime(1,waktu+.03);
+      g.gain.exponentialRampToValueAtTime(.001,waktu+d);
+      o.connect(g);g.connect(gain);o.start(waktu);o.stop(waktu+d);
+      waktu+=d;i=(i+1)%nada.length;
+    }
+  }
+  function melodi(){
+    if(!AC)return;
+    if(!ctx){
+      ctx=new AC();gain=ctx.createGain();gain.gain.value=.12;gain.connect(ctx.destination);
+      ctx.onstatechange=function(){if(pakaiMelodi){tampil(ctx.state==='running');jadwal()}};
+      setInterval(jadwal,100);
+    }
+    ctx.resume().then(function(){
+      if(dijeda){ctx.suspend();return}
+      tampil(true);jadwal();
+    },function(){});
+    if(ctx.state==='running'){tampil(true);jadwal()}
+  }
+  function putar(){
+    if(dijeda)return;
+    if(pakaiMelodi){melodi();return}
+    var p=a.play();
+    if(p)p.then(function(){if(dijeda)a.pause();else tampil(true)},function(e){
+      if(e.name!=='NotAllowedError'&&e.name!=='AbortError')ganti();
+    });
+  }
+  function ganti(){if(pakaiMelodi)return;pakaiMelodi=true;putar()}
+  a.volume=.5;
+  a.addEventListener('error',ganti);
+
+  b.addEventListener('click',function(){
+    if(bunyi){dijeda=true;if(pakaiMelodi)ctx.suspend();else a.pause();tampil(false)}
+    else{dijeda=false;putar()}
+  });
+  /* jika browser menahan suara otomatis, mulai pada sentuhan pertama */
+  ['click','touchend','keydown'].forEach(function(ev){
+    document.addEventListener(ev,function(e){if(!bunyi&&!b.contains(e.target))putar()},true);
+  });
+  setTimeout(function(){if(!bunyi&&!dijeda)h.hidden=false},800);
+  putar();
+})();
+</script>
 </body>
 </html>
