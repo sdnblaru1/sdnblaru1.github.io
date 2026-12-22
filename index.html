@@ -104,7 +104,7 @@ ul.mi{padding-left:1.2rem;color:var(--m)}ul.mi li{margin:.35rem 0}
 .lb figcaption{color:#fff;text-align:center;margin-top:.8rem;font-weight:600}
 #gE .im,#gP .im{cursor:zoom-in}
 #gE .im{height:220px}
-a.nw{display:block;text-decoration:none;transition:transform .2s}a.nw:hover{transform:translateY(-4px)}
+.nw{transition:transform .2s}.nw:hover{transform:translateY(-4px)}
 .nw .more{display:inline-block;margin-top:.7rem;font-weight:700;color:var(--n);font-size:.9rem}
 .art{max-width:760px;margin-inline:auto}
 .art img,.art .ph{width:100%;height:auto;min-height:260px;border-radius:var(--r);margin:1.2rem 0;display:flex}
@@ -117,10 +117,11 @@ a.nw{display:block;text-decoration:none;transition:transform .2s}a.nw:hover{tran
 .bi .im{height:170px;border-radius:12px;overflow:hidden}
 .bi h3{font-size:1.2rem}.bi p{color:var(--m);font-size:.93rem}.bi b{color:var(--n);font-size:.9rem}
 @media(max-width:640px){.bi{grid-template-columns:1fr}.bi .im{height:200px}}
-.bg{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;border-top:1px solid #d6ecdc;margin-top:1.6rem;padding-top:1.2rem}
-.bg strong{color:var(--n);margin-right:.3rem}
-.bg a,.bg button{display:inline-flex;align-items:center;gap:.45rem;font:700 .9rem var(--f);padding:.55rem 1.1rem;border-radius:99px;border:0;background:var(--n);color:#fff;text-decoration:none;cursor:pointer}
-.bg a.w1{background:#25d366;color:#06351a}.bg a.f1{background:#1877f2}
+.bagi{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;border-top:1px solid #d6ecdc;margin-top:1.6rem;padding-top:1.2rem}
+.bagi strong{color:var(--n);margin-right:.3rem}
+.bagi a,.bagi button{display:inline-flex;align-items:center;gap:.45rem;font:700 .9rem var(--f);padding:.55rem 1.1rem;border-radius:99px;border:0;background:var(--n);color:#fff;text-decoration:none;cursor:pointer}
+.bagi a.w1{background:#25d366;color:#06351a}.bagi a.f1{background:#1877f2}
+.bagi a.t1{background:#1c7fb3}.nw>a{display:block;text-decoration:none}.nw .bagi{margin:0 1.3rem;padding:.9rem 0 1.2rem;gap:.4rem}.nw .bagi a,.nw .bagi button{font-size:.8rem;padding:.45rem .75rem}
 [hidden]{display:none!important}
 #gP .im{height:240px}
 #gP .bd small{display:block;color:var(--m);margin-top:.2rem}
@@ -487,14 +488,30 @@ function siapkanFoto(k){
     if(kirim===k)fotoSiap=new File([b],'berita.'+(b.type==='image/png'?'png':'jpg'),{type:b.type});
   }).catch(function(){});
 }
-function pesan(k,url){
-  var d=k.isi[0];if(d.length>60)d=d.slice(0,60).replace(/\s+\S*$/,'')+'…';
-  return k.judul+'\n'+d+'\n'+url;
-}
+function pesan(k,url){return cuplikan(k)+'\n\nBaca selengkapnya:\n'+url}
 function bisaKirimFoto(){return !!(fotoSiap&&/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[fotoSiap]}))}
-function bagikan(k){
-  var url=location.origin+location.pathname+'#kegiatan-'+slug(k),u=encodeURIComponent(url);
-  return '<div class="bg"><strong>Bagikan berita ini</strong><button type="button" data-bagi="'+url+'">'+ikonBagi+'Bagikan</button><a class="w1" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(pesan(k,url))+'">WhatsApp</a><a class="f1" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+u+'">Facebook</a></div>';
+/* kode pendek untuk tautan, dibuat otomatis dari judul */
+function kode(k){var h=5381;for(var i=0;i<k.judul.length;i++)h=(h*33+k.judul.charCodeAt(i))>>>0;return 'b-'+h.toString(36).slice(-5)}
+function tautanBerita(k){return location.origin+location.pathname.replace(/index\.html$/,'')+'#'+kode(k)}
+/* judul + sedikit isi, tanpa tautan */
+function cuplikan(k){var d=k.isi[0];if(d.length>110)d=d.slice(0,110).replace(/\s+\S*$/,'')+'…';return '*'+k.judul+'*\n\n'+d}
+function tombolBagi(k,judulBaris){
+  var url=tautanBerita(k),u=encodeURIComponent(url),luar='target="_blank" rel="noopener" href="';
+  return '<div class="bagi">'+(judulBaris?'<strong>'+judulBaris+'</strong>':'')+
+    '<a class="w1" '+luar+'https://wa.me/?text='+encodeURIComponent(pesan(k,url))+'">WhatsApp</a>'+
+    '<a class="f1" '+luar+'https://www.facebook.com/sharer/sharer.php?u='+u+'">Facebook</a>'+
+    '<a class="t1" '+luar+'https://t.me/share/url?url='+u+'&text='+encodeURIComponent(cuplikan(k).replace(/\*/g,''))+'">Telegram</a>'+
+    '<button type="button" data-bagi="'+url+'" data-judul="'+k.judul.replace(/"/g,'&quot;')+'">'+ikonBagi+'Lainnya</button></div>';
+}
+/* menu bagikan bawaan HP; di komputer tautan disalin */
+function bagiLain(url,judul){
+  var k=kegiatan.filter(function(x){return tautanBerita(x)===url})[0],teks=k?cuplikan(k).replace(/\*/g,'')+'\n\nBaca selengkapnya:':judul;
+  function salin(){
+    if(!navigator.clipboard){toast('Salin tautan ini: '+url);return}
+    navigator.clipboard.writeText(teks+'\n'+url).then(function(){toast('Judul dan tautan berita sudah disalin.')},function(){toast('Salin tautan ini: '+url)});
+  }
+  if(navigator.share)navigator.share({title:judul,text:teks,url:url}).catch(function(e){if(e.name!=='AbortError')salin()});
+  else salin();
 }
 function gambar(foto,alt,i,icon){return foto?'<img src="'+foto+'" alt="'+alt+'" loading="lazy">':ph(i,icon,'Foto belum ada')}
 /* PENGHITUNG PEMBACA: memakai layanan gratis Abacus. Hitungan melekat pada judul berita. */
@@ -577,11 +594,11 @@ $('#gV').onclick=function(e){
 };
 fill('gK',kegiatan,function(k,i){
   var ring=k.isi[0].length>100?k.isi[0].slice(0,100).replace(/\s+\S*$/,'')+'…':k.isi[0];
-  return '<a class="c nw" href="#kegiatan-'+slug(k)+'"><div class="im">'+gambar(k.foto,k.judul,i,'📰')+'</div><div class="bd">'+(k.tanggal?'<small>'+k.tanggal+'</small>':'')+'<h3>'+k.judul+'</h3>'+lihat(i)+'<p>'+ring+'</p><span class="more">Baca selengkapnya</span></div></a>';
+  return '<div class="c nw"><a href="#'+kode(k)+'"><div class="im">'+gambar(k.foto,k.judul,i,'📰')+'</div><div class="bd">'+(k.tanggal?'<small>'+k.tanggal+'</small>':'')+'<h3>'+k.judul+'</h3>'+lihat(i)+'<p>'+ring+'</p><span class="more">Baca selengkapnya</span></div></a>'+tombolBagi(k)+'</div>';
 });
 fill('bT',kegiatan.slice(0,3),function(k,i){
   var ring=k.isi[0].length>170?k.isi[0].slice(0,170).replace(/\s+\S*$/,'')+'…':k.isi[0];
-  return '<a class="bi" href="#kegiatan-'+slug(k)+'"><div class="im">'+gambar(k.foto,k.judul,i,'📰')+'</div><div><h3>'+k.judul+'</h3>'+(k.tanggal?'<small>'+k.tanggal+'</small>':'')+lihat(i)+'<p>'+ring+'</p><b>Baca selengkapnya</b></div></a>';
+  return '<a class="bi" href="#'+kode(k)+'"><div class="im">'+gambar(k.foto,k.judul,i,'📰')+'</div><div><h3>'+k.judul+'</h3>'+(k.tanggal?'<small>'+k.tanggal+'</small>':'')+lihat(i)+'<p>'+ring+'</p><b>Baca selengkapnya</b></div></a>';
 });
 /* KOMENTAR: disimpan di Google Sheet lewat Apps Script, tampil setelah disetujui sekolah. */
 function kotakKomentar(){
@@ -622,10 +639,10 @@ function komentar(k){
   };
 }
 function baca(id){
-  var n=-1;kegiatan.forEach(function(x,i){if(id==='kegiatan-'+slug(x))n=i});
+  var n=-1;kegiatan.forEach(function(x,i){if(id===kode(x)||id==='kegiatan-'+slug(x))n=i});
   var k=kegiatan[n];
   $('#daftar').hidden=!!k;$('#baca').hidden=!k;
-  if(k)$('#baca').innerHTML='<p><a class="btn" href="#kegiatan">Kembali ke daftar berita</a></p><h2>'+k.judul+'</h2>'+(k.tanggal?'<time>'+k.tanggal+'</time>':'')+lihat(n)+gambar(k.foto,k.judul,n,'📰')+k.isi.map(function(p){return '<p>'+p+'</p>'}).join('')+bagikan(k)+kotakKomentar();
+  if(k)$('#baca').innerHTML='<p><a class="btn" href="#kegiatan">Kembali ke daftar berita</a></p><h2>'+k.judul+'</h2>'+(k.tanggal?'<time>'+k.tanggal+'</time>':'')+lihat(n)+gambar(k.foto,k.judul,n,'📰')+k.isi.map(function(p){return '<p>'+p+'</p>'}).join('')+tombolBagi(k,'Bagikan berita ini')+kotakKomentar();
   if(k){siapkanFoto(k);hitung(n,true);komentar(k)}
   else if(id==='kegiatan'||id===''||id==='beranda')kegiatan.forEach(function(_,i){hitung(i,false)});
   return k;
@@ -636,11 +653,10 @@ $('#baca').onclick=function(e){
     var tautan=$('#baca [data-bagi]').getAttribute('data-bagi');
     navigator.share({files:[fotoSiap],text:pesan(kirim,tautan)}).catch(function(){});return;
   }
-  var b=e.target.closest('[data-bagi]');if(!b)return;
-  var url=b.getAttribute('data-bagi');
-  if(navigator.share){navigator.share({title:$('#baca h2').textContent,url:url}).catch(function(){});return}
-  if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){toast('Tautan berita sudah disalin.')},function(){toast('Salin tautan ini: '+url)})}
-  else toast('Salin tautan ini: '+url);
+  var b=e.target.closest('[data-bagi]');if(b)bagiLain(b.dataset.bagi,b.dataset.judul);
+};
+$('#gK').onclick=function(e){
+  var b=e.target.closest('[data-bagi]');if(b)bagiLain(b.dataset.bagi,b.dataset.judul);
 };
 /* EKSTRAKURIKULER: ganti nama, deskripsi, dan nama file foto sesuai yang ada di sekolah. */
 var ekskul=[
@@ -702,7 +718,7 @@ $('#yr').textContent=new Date().getFullYear();
 var pages=$$('main>section'),links=$$('nav a'),ttl0=document.title;
 function show(){
   var id=decodeURIComponent(location.hash.slice(1)),cur=pages[0];
-  var hal=id.indexOf('kegiatan-')===0?'kegiatan':id;
+  var hal=/^(kegiatan|b)-/.test(id)?'kegiatan':id;
   pages.forEach(function(s){if(s.id===hal)cur=s});
   var berita=baca(id);
   isiGallery(); /* video berhenti saat pindah menu */
