@@ -214,6 +214,7 @@ header .bar{width:min(1300px,100% - 2rem)}
 .vd figcaption{font-weight:700;color:var(--n);margin-top:.6rem;line-height:1.4}
 .bg{display:inline-flex;align-items:center;gap:.4rem;font:700 .85rem var(--f);background:var(--g);color:var(--n2);border:0;border-radius:99px;padding:.5rem 1.1rem;cursor:pointer;margin-top:.5rem}
 .bg:hover{background:var(--g2)}
+.vd.sorot{outline:4px solid var(--g);outline-offset:8px;border-radius:var(--r)}
 /* pemutar video layar penuh */
 #zv{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff}
 #zv[open] .pvk{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1rem;width:100%;height:100%;background:#000;padding:env(safe-area-inset-top,0) .5rem env(safe-area-inset-bottom,0);animation:pvz .35s ease}
@@ -557,13 +558,13 @@ function isiGallery(){
 var pv=$('#zv'),vAktif=null;
 function judulYt(id){var v=video.filter(function(x){return idYt(x.link)===id})[0];return v?v.judul:'Video SDN BLARU 1'}
 function bagikan(id){
-  var url='https://youtu.be/'+id,judul=judulYt(id);
+  var url=location.origin+location.pathname.replace(/index\.html$/,'')+'#v-'+id,judul=judulYt(id);
   function info(m){if(pv.open)$('#zvi').textContent=m;else toast(m)}
   function salin(){
     if(!navigator.clipboard){info('Salin tautan ini: '+url);return}
     navigator.clipboard.writeText(url).then(function(){info('Tautan video disalin. Tempel di WhatsApp atau media sosial.')},function(){info('Salin tautan ini: '+url)});
   }
-  if(navigator.share)navigator.share({title:judul,text:judul+' - SDN BLARU 1',url:url}).catch(function(e){if(e.name!=='AbortError')salin()});
+  if(navigator.share)navigator.share({title:judul,text:judul+' - SDN BLARU 1\n\nTonton di website sekolah:',url:url}).catch(function(e){if(e.name!=='AbortError')salin()});
   else salin();
 }
 function putar(id){
@@ -719,7 +720,8 @@ $('#yr').textContent=new Date().getFullYear();
 var pages=$$('main>section'),links=$$('nav a'),ttl0=document.title;
 function show(){
   var id=decodeURIComponent(location.hash.slice(1)),cur=pages[0];
-  var hal=/^(kegiatan|b)-/.test(id)?'kegiatan':id;
+  var vid=(id.match(/^v-([\w-]{11})$/)||[])[1]; /* tautan video yang dibagikan */
+  var hal=vid?'galeri':/^(kegiatan|b)-/.test(id)?'kegiatan':id;
   pages.forEach(function(s){if(s.id===hal)cur=s});
   var berita=baca(id);
   isiGallery(); /* video berhenti saat pindah menu */
@@ -729,6 +731,8 @@ function show(){
   $$('.rv',cur).forEach(function(e){e.classList.add('v')});
   document.title=(act&&cur.id!=='beranda')?(berita?berita.judul:act.textContent)+' – SDN BLARU 1':ttl0;
   scrollTo({top:0,behavior:'instant'});
+  var tb=vid&&$('#gV [data-yt="'+vid+'"]');
+  if(tb){var kartu=tb.closest('.vd');kartu.classList.add('sorot');kartu.scrollIntoView({block:'center'})}
 }
 addEventListener('hashchange',show);
 show();
