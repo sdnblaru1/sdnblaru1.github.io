@@ -211,6 +211,19 @@ header .bar{width:min(1300px,100% - 2rem)}
 .vl button{position:absolute;inset:0;width:100%;background:none;border:0;cursor:pointer}
 .vl button::after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:46px;border-radius:12px;background:var(--g);color:var(--n2);font-size:1.2rem;line-height:46px}
 .vd figcaption{font-weight:700;color:var(--n);margin-top:.6rem;line-height:1.4}
+.bg{display:inline-flex;align-items:center;gap:.4rem;font:700 .85rem var(--f);background:var(--g);color:var(--n2);border:0;border-radius:99px;padding:.5rem 1.1rem;cursor:pointer;margin-top:.5rem}
+.bg:hover{background:var(--g2)}
+/* pemutar video layar penuh */
+#zv{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff}
+#zv[open] .pvk{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1rem;width:100%;height:100%;background:#000;padding:env(safe-area-inset-top,0) .5rem env(safe-area-inset-bottom,0);animation:pvz .35s ease}
+@keyframes pvz{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#zv[open] .pvk{animation:none}}
+#zvf{width:min(100%,calc((100vh - 140px) * 16 / 9));aspect-ratio:16/9;flex:none}
+#zvf iframe{width:100%;height:100%;border:0;display:block}
+#zvj{font-weight:700;text-align:center;line-height:1.4}
+.pvt{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.pvt .bg{margin:0}
+#zvi{font-size:.85rem;min-height:1.4em;text-align:center;overflow-wrap:anywhere;user-select:all}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap">
 </head>
@@ -309,9 +322,15 @@ header .bar{width:min(1300px,100% - 2rem)}
 
 <section id="galeri"><div class="w rv">
 <h2>Galeri Video</h2>
-<p class="lead">Dokumentasi video kegiatan SDN BLARU 1. Ketuk video untuk memutar.</p>
+<p class="lead">Dokumentasi video kegiatan SDN BLARU 1. Ketuk video untuk memutar dalam layar besar, atau tekan Bagikan untuk mengirimnya.</p>
 <div class="vg" id="gV"></div>
 </div></section>
+<dialog id="zv" aria-labelledby="zvj"><div class="pvk" id="zvk">
+<div id="zvj"></div>
+<div id="zvf"></div>
+<div class="pvt"><button type="button" class="bg" id="zvb">Bagikan</button><button type="button" class="bg" id="zvx">Tutup</button></div>
+<div id="zvi" role="status"></div>
+</div></dialog>
 
 <section id="ekskul"><div class="w rv">
 <h2>Ekstrakurikuler</h2>
@@ -506,15 +525,47 @@ function idYt(u){var m=String(u).match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|
 function isiGallery(){
   fill('gV',video,function(v){
     var id=idYt(v.link);
-    return '<figure class="vd"><div class="vl">'+(id?'<img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy"><button type="button" data-yt="'+id+'" aria-label="Putar '+v.judul+'"></button>':'<span>Video belum diisi</span>')+'</div><figcaption>'+v.judul+'</figcaption></figure>';
+    return '<figure class="vd"><div class="vl">'+(id?'<img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy"><button type="button" data-yt="'+id+'" aria-label="Putar '+v.judul+'"></button>':'<span>Video belum diisi</span>')+'</div><figcaption>'+v.judul+'</figcaption>'+(id?'<button type="button" class="bg" data-bagi="'+id+'">Bagikan</button>':'')+'</figure>';
   });
 }
-$('#gV').onclick=function(e){
-  var t=e.target.closest('[data-yt]');if(!t)return;
-  var id=t.dataset.yt,n=$$('#gV .vl').indexOf(t.parentNode);
-  isiGallery(); /* hentikan video lain */
+var pv=$('#zv'),vAktif=null;
+function judulYt(id){var v=video.filter(function(x){return idYt(x.link)===id})[0];return v?v.judul:'Video SDN BLARU 1'}
+function bagikan(id){
+  var url='https://youtu.be/'+id,judul=judulYt(id);
+  function info(m){if(pv.open)$('#zvi').textContent=m;else toast(m)}
+  function salin(){
+    if(!navigator.clipboard){info('Salin tautan ini: '+url);return}
+    navigator.clipboard.writeText(url).then(function(){info('Tautan video disalin. Tempel di WhatsApp atau media sosial.')},function(){info('Salin tautan ini: '+url)});
+  }
+  if(navigator.share)navigator.share({title:judul,text:judul+' - SDN BLARU 1',url:url}).catch(function(e){if(e.name!=='AbortError')salin()});
+  else salin();
+}
+function putar(id){
+  vAktif=id;
   document.dispatchEvent(new Event('stopmusik'));
-  $$('#gV .vl')[n].innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="Video YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  $('#zvj').textContent=judulYt(id);
+  $('#zvi').textContent='';
+  $('#zvf').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1" title="Video YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  pv.showModal();
+  history.pushState({pv:1},'');
+  var k=$('#zvk'),f=k.requestFullscreen||k.webkitRequestFullscreen;
+  if(f){var j=f.call(k);if(j)j.then(function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){})}).catch(function(){})}
+}
+function bersihkan(){
+  if(!pv.open)return;
+  $('#zvf').innerHTML=''; /* hentikan video */
+  if(document.fullscreenElement)document.exitFullscreen().catch(function(){});
+  if(screen.orientation&&screen.orientation.unlock)try{screen.orientation.unlock()}catch(e){}
+  pv.close();
+}
+function tutupVideo(){if(history.state&&history.state.pv)history.back();else bersihkan()}
+addEventListener('popstate',bersihkan); /* tombol kembali di HP menutup video */
+$('#zvx').onclick=tutupVideo;
+$('#zvb').onclick=function(){bagikan(vAktif)};
+pv.addEventListener('cancel',function(e){e.preventDefault();tutupVideo()});
+$('#gV').onclick=function(e){
+  var b=e.target.closest('[data-bagi]');if(b){bagikan(b.dataset.bagi);return}
+  var t=e.target.closest('[data-yt]');if(t)putar(t.dataset.yt);
 };
 fill('gK',kegiatan,function(k,i){
   var ring=k.isi[0].length>100?k.isi[0].slice(0,100).replace(/\s+\S*$/,'')+'…':k.isi[0];
