@@ -49,7 +49,7 @@ nav ul{display:flex;gap:.1rem;list-style:none;padding:0}
 nav a{display:block;padding:.45rem .6rem;border-radius:8px;color:#e0f2e5;text-decoration:none;font-size:.86rem;font-weight:500}
 nav a:hover,nav a.on{color:var(--n2);background:var(--g)}
 #mb{display:none;background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer}
-@media(max-width:1200px){#mb{display:block}nav{position:fixed;inset:calc(68px + env(safe-area-inset-top,0)) 0 auto 0;background:var(--n2);max-height:0;overflow:hidden;transition:max-height .35s}nav.o{max-height:80vh;overflow:auto}nav ul{flex-direction:column;padding:.5rem 1.25rem 1.2rem}nav a{font-size:1rem;padding:.7rem .8rem}}
+@media(max-width:1320px){#mb{display:block}nav{position:fixed;inset:calc(68px + env(safe-area-inset-top,0)) 0 auto 0;background:var(--n2);max-height:0;overflow:hidden;transition:max-height .35s}nav.o{max-height:80vh;overflow:auto}nav ul{flex-direction:column;padding:.5rem 1.25rem 1.2rem}nav a{font-size:1rem;padding:.7rem .8rem}}
 /* placeholder photos */
 .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;min-height:100%;width:100%;color:#fff;background:linear-gradient(135deg,hsl(var(--h,145) 65% 28%),hsl(calc(var(--h,145) + 12) 60% 34%))}
 .ph b{font-size:3rem;font-weight:400}.ph small{background:rgba(0,0,0,.35);padding:.15rem .6rem;border-radius:99px;font-size:.72rem}
@@ -202,6 +202,15 @@ footer .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))
 @media(max-width:640px){.dua .bi{grid-template-columns:1fr}.dua .bi .im{height:200px}}
 #baca h2, #baca time { text-align: center; }
 #baca p { text-align: justify; hyphens: auto; }
+/* gallery video */
+header .bar{width:min(1300px,100% - 2rem)}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:1.5rem}
+.vd{margin:0}
+.vl{position:relative;aspect-ratio:16/9;background:var(--n2);border-radius:var(--r);overflow:hidden;display:grid;place-items:center;color:#fff}
+.vl img,.vl iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.vl button{position:absolute;inset:0;width:100%;background:none;border:0;cursor:pointer}
+.vl button::after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:46px;border-radius:12px;background:var(--g);color:var(--n2);font-size:1.2rem;line-height:46px}
+.vd figcaption{font-weight:700;color:var(--n);margin-top:.6rem;line-height:1.4}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap">
 </head>
@@ -211,7 +220,7 @@ footer .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))
 <a class="logo" href="#beranda"><img src="logo.png" alt="Logo SDN BLARU 1">SDN BLARU 1</a>
 <button id="mb" aria-label="Buka menu" aria-expanded="false">☰</button>
 <nav id="nv" aria-label="Menu utama"><ul>
-<li><a href="#beranda">Beranda</a></li><li><a href="#profil">Profil Sekolah</a></li><li><a href="#visi">Visi dan Misi</a></li><li><a href="#guru">Guru dan Tendik</a></li><li><a href="#kegiatan">Berita Kegiatan</a></li><li><a href="#ekskul">Ekstrakurikuler</a></li><li><a href="#prestasi">Prestasi</a></li><li><a href="#akademik">Akademik</a></li><li><a href="#ppdb">PPDB</a></li><li><a href="#kontak">Kontak</a></li>
+<li><a href="#beranda">Beranda</a></li><li><a href="#profil">Profil Sekolah</a></li><li><a href="#visi">Visi dan Misi</a></li><li><a href="#guru">Guru dan Tendik</a></li><li><a href="#kegiatan">Berita Kegiatan</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#ekskul">Ekstrakurikuler</a></li><li><a href="#prestasi">Prestasi</a></li><li><a href="#akademik">Akademik</a></li><li><a href="#ppdb">PPDB</a></li><li><a href="#kontak">Kontak</a></li>
 </ul></nav>
 </div>
 </header>
@@ -296,6 +305,12 @@ footer .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))
 <div class="gr" id="gK"></div>
 </div>
 <article class="art" id="baca" hidden></article>
+</div></section>
+
+<section id="galeri"><div class="w rv">
+<h2>Galeri Video</h2>
+<p class="lead">Dokumentasi video kegiatan SDN BLARU 1. Ketuk video untuk memutar.</p>
+<div class="vg" id="gV"></div>
 </div></section>
 
 <section id="ekskul"><div class="w rv">
@@ -479,6 +494,27 @@ function hitung(i,tambah){
     })
     .catch(function(){});
 })();
+/* GALLERY VIDEO: tempel link YouTube di antara tanda kutip "link".
+   Contoh: link:"https://youtu.be/KODEVIDEO". Tambah baris untuk menambah video. */
+var video=[
+  {judul:"Video Kegiatan 1", link:""},
+  {judul:"Video Kegiatan 2", link:""},
+  {judul:"Video Kegiatan 3", link:""}
+];
+function idYt(u){var m=String(u).match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})/);return m?m[1]:''}
+function isiGallery(){
+  fill('gV',video,function(v){
+    var id=idYt(v.link);
+    return '<figure class="vd"><div class="vl">'+(id?'<img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy"><button type="button" data-yt="'+id+'" aria-label="Putar '+v.judul+'"></button>':'<span>Video belum diisi</span>')+'</div><figcaption>'+v.judul+'</figcaption></figure>';
+  });
+}
+$('#gV').onclick=function(e){
+  var t=e.target.closest('[data-yt]');if(!t)return;
+  var id=t.dataset.yt,n=$$('#gV .vl').indexOf(t.parentNode);
+  isiGallery(); /* hentikan video lain */
+  document.dispatchEvent(new Event('stopmusik'));
+  $$('#gV .vl')[n].innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="Video YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+};
 fill('gK',kegiatan,function(k,i){
   var ring=k.isi[0].length>100?k.isi[0].slice(0,100).replace(/\s+\S*$/,'')+'…':k.isi[0];
   return '<a class="c nw" href="#kegiatan-'+slug(k)+'"><div class="im">'+gambar(k.foto,k.judul,i,'📰')+'</div><div class="bd">'+(k.tanggal?'<small>'+k.tanggal+'</small>':'')+'<h3>'+k.judul+'</h3>'+lihat(i)+'<p>'+ring+'</p><span class="more">Baca selengkapnya</span></div></a>';
@@ -609,6 +645,7 @@ function show(){
   var hal=id.indexOf('kegiatan-')===0?'kegiatan':id;
   pages.forEach(function(s){if(s.id===hal)cur=s});
   var berita=baca(id);
+  isiGallery(); /* video berhenti saat pindah menu */
   pages.forEach(function(s){s.classList.toggle('pg',s===cur)});
   var act=null;
   links.forEach(function(a){var on=a.getAttribute('href')==='#'+cur.id;a.classList.toggle('on',on);if(on)act=a});
@@ -688,6 +725,8 @@ function f(t){t0=t0||t;var p=Math.min((t-t0)/1600,1);el.textContent=Math.round(n
   function ganti(){if(pakaiMelodi)return;pakaiMelodi=true;putar()}
   a.volume=.5;
   a.addEventListener('error',ganti);
+
+  document.addEventListener('stopmusik',function(){dijeda=true;if(ctx)ctx.suspend();a.pause();tampil(false)});
 
   b.addEventListener('click',function(){
     if(bunyi){dijeda=true;if(pakaiMelodi)ctx.suspend();else a.pause();tampil(false)}
